@@ -27,6 +27,8 @@ uv run python cli.py fetch --topic <topic> --days <days> --output <output_file>
 - `--output`: The output file for the commits in JSONL format.
 - `--token`: Your GitHub token. You can also set the `GITHUB_TOKEN` environment variable.
 
+The output format is `jsonlines` for easy databasing or reading in other tools.
+
 ### Formatting Commits
 
 Once you have a JSONL file with commits, you can format them into a Markdown file using the `format` command:
@@ -39,3 +41,11 @@ uv run python cli.py format --input <input_file> --output <output_file>
 - `--output`: The output Markdown file.
 - `--full-message`: Include the full commit message in the output.
 - `--max-per-repo`: Limit the number of commits per repository.
+
+The output file will be in markdown format.
+
+## Creating a github issue from markdown
+
+```bash
+gh issue create --title 'Github commits for last week for topic XXXX' --body-file <markdown_filename>
+```
